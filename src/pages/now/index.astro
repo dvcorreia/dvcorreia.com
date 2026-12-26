@@ -28,28 +28,25 @@ const rendered = await Promise.all(
 
 		{
 			rendered.map(({ entry, Content }) => (
-				<>
-					<div class="now-entry">
+				<section>
+					<header>
 						<h2>{entry.data.title}</h2>
 						<FormattedDate date={entry.data.pubDate} />
-					</div>
+					</header>
 					<Content />
-				</>
+				</section>
 			))
 		}
 	</article>
 </BaseLayout>
 
-<style is:global>
-	@layer components {
-		.now-entry {
-			display: flex;
-			justify-content: space-between;
-			align-items: baseline;
-
-			& > time {
-				color: var(--fg-faint);
-			}
-		}
+<style>
+	section > header {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+	}
+	header > :global(time) {
+		color: var(--fg-faint);
 	}
 </style>

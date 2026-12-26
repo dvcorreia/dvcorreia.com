@@ -14,41 +14,34 @@ const posts = (
 	<section>
 		<h1>Posts</h1>
 
-		<ul class="blog-posts">
+		<ol>
 			{
 				posts.length === 0 ? (
 					<li>No posts yet</li>
 				) : (
 					posts.map((post) => (
 						<li>
-							<span>
-								<i>
-									<FormattedDate date={post.data.pubDate} />
-								</i>
-							</span>
+							<FormattedDate date={post.data.pubDate} />
 							<a href={`/posts/${post.id}/`}>{post.data.title}</a>
 						</li>
 					))
 				)
 			}
-		</ul>
+		</ol>
 	</section>
 </BaseLayout>
 
-<style is:global>
-	@layer components {
-		ul.blog-posts {
-			list-style-type: none;
-			padding-block-start: 1rem;
-
-			& li {
-				display: flex;
-				margin: 0;
-
-				& span {
-					flex: 0 0 8rem;
-				}
-			}
-		}
+<style>
+	ol {
+		list-style: none;
+	}
+	li {
+		display: flex;
+		gap: 1rem;
+	}
+	li > :global(time) {
+		flex: 0 0 7rem;
+		color: var(--fg-faint);
+		font-variant-numeric: tabular-nums;
 	}
 </style>
