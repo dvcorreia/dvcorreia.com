@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-Bl5i+4XmiClGgxlS2SJTJJSaKUxjfa7r9YToQd/qVQY=";
+    hash = "sha256-mF1vtFy0XCq2aGeBfKViAo3JquFHsVVhHlEYjMgyxjU=";
   };
 
   # astro's config loader resolves `localhost` during the build. The Darwin
